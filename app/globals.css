@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+:root {
+  /* DESIGN.md colour tokens */
+  --paper: #f2efe6;
+  --mist: #e2e5db;
+  --ink: #17201b;
+  --ink-2: #55605a;
+  --pine: #1e3a2f;
+  --rust: #b5482a;
+  --rule: rgba(23, 32, 27, 0.18);
+  --rule-dark: rgba(226, 229, 219, 0.22);
+
+  /* Fluid type scale (360px -> 1280px): 12 / 14 / 17 / 22 / 32 / 48 / 72 / 112 */
+  --type-12: clamp(0.75rem, 0.725rem + 0.109vw, 0.8125rem);
+  --type-14: 0.875rem;
+  --type-17: clamp(1.0625rem, 1.038rem + 0.109vw, 1.125rem);
+  --type-22: clamp(1.25rem, 1.196rem + 0.217vw, 1.375rem);
+  --type-32: clamp(1.625rem, 1.484rem + 0.628vw, 2rem);
+  --type-48: clamp(2.125rem, 1.783rem + 1.522vw, 3rem);
+  --type-72: clamp(2.75rem, 2.065rem + 3.043vw, 4.5rem);
+  --type-112: clamp(3.25rem, 1.783rem + 6.522vw, 7rem);
+
+  /* Spacing & layout tokens (8px base) */
+  --max-width-site: 80rem;
+  --gutter-mobile: 1rem;
+  --gutter-desktop: 1.5rem;
+  --space-base: 0.5rem;
+  --section-py: clamp(4rem, 2.4rem + 7.1vw, 8.5rem);
+  --section-py-compact: clamp(2.5rem, 1.8rem + 3.1vw, 4.5rem);
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-button: 2px;
+
+  /* Motion */
+  --ease-sheet: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-reveal: 600ms;
+  --duration-ui: 500ms;
+  --duration-interactive: 180ms;
+}
+
+@theme inline {
+  /* Colours */
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-pine: var(--pine);
+  --color-rust: var(--rust);
+  --color-rule: var(--rule);
+  --color-rule-dark: var(--rule-dark);
+
+  /* Fonts (variables set by next/font on <html>) */
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale */
+  --text-12: var(--type-12);
+  --text-14: var(--type-14);
+  --text-17: var(--type-17);
+  --text-22: var(--type-22);
+  --text-32: var(--type-32);
+  --text-48: var(--type-48);
+  --text-72: var(--type-72);
+  --text-112: var(--type-112);
+
+  /* Container / spacing */
+  --container-site: var(--max-width-site);
+  --spacing-section: var(--section-py);
+  --spacing-section-compact: var(--section-py-compact);
+
+  /* Radii */
+  --radius-none: var(--radius-none);
+  --radius-button: var(--radius-button);
+
+  /* Motion */
+  --ease-sheet: var(--ease-sheet);
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    scroll-margin-bottom: 5.5rem;
+  }
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--type-17);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Display typography helper: optical size on, tight tracking on large sizes */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Accessible focus ring: 2px rust, 2px offset (paper on dark pine sections) */
+:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+
+[data-surface="pine"] :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: -9999px;
+  z-index: 100;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-button);
+  padding: 0.75rem 1rem;
+  font-size: var(--type-14);
+  font-weight: 500;
+  min-height: 3rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skip-link:focus-visible {
+  left: 0.75rem;
+}
+
+/* Secondary text link with subtle full-width rule and sliding rust underline on hover */
+.link-slide {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  text-decoration: none;
+  color: currentColor;
+  transition: color var(--duration-interactive) var(--ease-sheet),
+    opacity var(--duration-interactive) var(--ease-sheet);
+}
+
+.link-slide::before,
+.link-slide::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.65rem;
+  height: 1px;
+}
+
+.link-slide::before {
+  background-color: currentColor;
+  opacity: 0.28;
+}
+
+.link-slide::after {
+  background-color: var(--rust);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-ui) var(--ease-sheet);
+}
+
+.link-slide:hover::after,
+.link-slide:focus-visible::after,
+.link-slide:active::after,
+.link-slide[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+[data-surface="pine"] .link-slide::after {
+  background-color: var(--paper);
+}
+
+.link-slide:active {
+  opacity: 0.75;
+}
+
+/* Header & filter navigation link: clean at rest, 1px rule slides in on hover/active */
+.link-nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  text-decoration: none;
+  color: currentColor;
+  transition: color var(--duration-interactive) var(--ease-sheet),
+    opacity var(--duration-interactive) var(--ease-sheet);
+}
+
+.link-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.65rem;
+  height: 1px;
+  background-color: var(--rust);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-ui) var(--ease-sheet);
+}
+
+.link-nav:hover::after,
+.link-nav:focus-visible::after,
+.link-nav:active::after,
+.link-nav[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.link-nav:active {
+  opacity: 0.75;
+}
+
+/* Standard prose underlined link (offset 4px) */
+.link-prose {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--duration-interactive) var(--ease-sheet),
+    opacity var(--duration-interactive) var(--ease-sheet);
+}
+
+.link-prose:hover,
+.link-prose:focus-visible {
+  color: var(--rust);
+}
+
+.link-prose:active {
+  color: var(--rust);
+  opacity: 0.75;
+}
+
+[data-surface="pine"] .link-prose:hover,
+[data-surface="pine"] .link-prose:focus-visible,
+[data-surface="pine"] .link-prose:active {
+  color: var(--mist);
+}
+
+/* Native details/summary disclosure reset */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Scroll reveal transition (content stays visible without JS) */
+.reveal-block[data-reveal] {
+  transition: opacity var(--duration-reveal) var(--ease-sheet),
+    transform var(--duration-reveal) var(--ease-sheet);
+}
+
+.reveal-block[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.reveal-block[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image clip-path reveal on first view (content stays visible without JS) */
+.clip-reveal[data-reveal] {
+  transition: clip-path var(--duration-reveal) var(--ease-sheet);
+}
+
+.clip-reveal[data-reveal="hidden"] {
+  clip-path: inset(0 0 100% 0);
+}
+
+.clip-reveal[data-reveal="visible"] {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Overlay navigation transition: visible immediately on open so focus() works at t=0 */
+.nav-overlay {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-ui) var(--ease-sheet),
+    visibility 0s linear var(--duration-ui);
+}
+
+.nav-overlay[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--duration-ui) var(--ease-sheet),
+    visibility 0s linear 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-block,
+  .reveal-block[data-reveal="hidden"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .clip-reveal,
+  .clip-reveal[data-reveal="hidden"] {
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .link-slide::after,
+  .link-nav::after {
+    transform: none !important;
+    transition: none !important;
+    opacity: 0;
+  }
+
+  .link-slide:hover::after,
+  .link-slide:focus-visible::after,
+  .link-slide:active::after,
+  .link-slide[aria-current="page"]::after,
+  .link-nav:hover::after,
+  .link-nav:focus-visible::after,
+  .link-nav:active::after,
+  .link-nav[aria-current="page"]::after {
+    opacity: 1;
+  }
+
+  .nav-overlay,
+  .nav-overlay[data-open="true"] {
+    transition: none !important;
+  }
+}

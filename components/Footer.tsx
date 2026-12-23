@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Container } from "@/components/Container";
 import { Label } from "@/components/Label";
-import { Wordmark } from "@/components/Wordmark";
 import { copy } from "@/lib/copy";
 import { navItems } from "@/lib/navigation";
 import { site } from "@/lib/site";
@@ -16,10 +16,9 @@ export function Footer() {
           <div className="space-y-2">
             <Link
               href="/"
-              aria-label={`${site.name} home`}
-              className="inline-flex min-h-12 items-center text-ink transition-colors duration-200 ease-sheet hover:text-rust active:opacity-75"
+              className="inline-flex min-h-12 items-center transition-opacity duration-200 ease-sheet hover:opacity-85 active:opacity-75"
             >
-              <Wordmark />
+              <BrandLogo className="h-16 w-auto md:h-20" />
             </Link>
             <p className="max-w-[62ch] text-14 text-ink-2">
               {site.name} · {site.locality}, {site.region}

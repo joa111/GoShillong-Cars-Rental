@@ -13,7 +13,7 @@ export const copy = {
         title: "The cars",
         intro: "Daily rates are listed on each car. Hourly and weekly rentals are available too. Message us for the price.",
         ratePlaceholder: "Rate on WhatsApp",
-        empty: "We're updating the fleet. Message us on WhatsApp to see what's available today.",
+        empty: "Message us on WhatsApp for available cars",
         hourlyWeekly: "Hourly and weekly rentals available. Ask on WhatsApp for the price.",
         datesNote: "We confirm dates on WhatsApp.",
     },

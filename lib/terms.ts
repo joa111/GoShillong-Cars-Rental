@@ -1,7 +1,6 @@
 export type Term = { id: string; title: string; summary: string; body: string };
 
 // Source: client, 15 Dec 2026. Do not add policy the client hasn't stated.
-// TODO (client): confirm cancellation tiers, late fee per hour, delivery charge, and whether foreign guests can rent.
 export const terms: Term[] = [
     {
         id: "age", title: "Minimum age",

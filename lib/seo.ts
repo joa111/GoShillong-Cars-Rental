@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { CAR_CATEGORY_LABELS, type Car } from "@/types/car";
 
-export function getSiteUrl(): string {
-  return site.url.replace(/\/+$/, "");
+export function getSiteUrl(): string | null {
+  return site.url ? site.url.replace(/\/+$/, "") : null;
 }
 
 export function isPlaceholderSlug(slug: string): boolean {
@@ -68,6 +68,9 @@ export function buildCarMetaDescription(car: Car): string {
 
 export function buildAutoRentalJsonLd() {
   const baseUrl = getSiteUrl();
+  if (!baseUrl) {
+    return null;
+  }
 
   const address: Record<string, string> = {
     "@type": "PostalAddress",
@@ -90,7 +93,7 @@ export function buildAutoRentalJsonLd() {
     "@id": `${baseUrl}/#business`,
     name: site.name,
     url: `${baseUrl}/`,
-    image: `${baseUrl}/opengraph-image`,
+    image: `${baseUrl}/opengraph-image.png`,
     telephone: site.phone,
     email: site.email,
     openingHours: "Mo-Su 00:00-23:59",
@@ -120,6 +123,9 @@ export function buildCarProductJsonLd(car: Car) {
   }
 
   const baseUrl = getSiteUrl();
+  if (!baseUrl) {
+    return null;
+  }
   const carUrl = `${baseUrl}/cars/${car.slug}`;
   const images =
     car.images.length > 0
@@ -168,6 +174,9 @@ export type BreadcrumbItem = {
 
 export function buildBreadcrumbJsonLd(items: readonly BreadcrumbItem[]) {
   const baseUrl = getSiteUrl();
+  if (!baseUrl) {
+    return null;
+  }
 
   return {
     "@context": "https://schema.org",

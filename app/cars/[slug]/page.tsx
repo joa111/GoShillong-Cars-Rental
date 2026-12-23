@@ -21,7 +21,6 @@ import {
   buildCarMetaDescription,
   buildCarProductJsonLd,
   buildPageMetadata,
-  isPlaceholderSlug,
 } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { CAR_CATEGORY_LABELS, type Car } from "@/types/car";
@@ -31,7 +30,7 @@ export const ensureStatic = "navigation";
 export async function generateStaticParams() {
   const slugs = await getAllSlugs();
   if (slugs.length === 0) {
-    return [{ slug: "__placeholder__" }];
+    return [{ slug: "__empty__" }];
   }
   return slugs.map((slug) => ({ slug }));
 }
@@ -51,20 +50,12 @@ export async function generateMetadata({
     };
   }
 
-  const isPlaceholder = isPlaceholderSlug(car.slug);
   const title = `${car.name} Rental in Shillong | ${site.shortName}`;
 
   return buildPageMetadata({
     title,
     description: buildCarMetaDescription(car),
     path: `/cars/${car.slug}`,
-    robots: isPlaceholder
-      ? {
-          index: false,
-          follow: true,
-          googleBot: { index: false, follow: true },
-        }
-      : undefined,
   });
 }
 
@@ -96,25 +87,19 @@ export default async function CarDetailPage({
     notFound();
   }
 
-  const isPlaceholder = isPlaceholderSlug(car.slug);
-  const isDev = process.env.NODE_ENV === "development";
   const otherCars = getOtherCars(allCars, car.slug);
   const dailyRateLabel = formatDailyRate(car.dailyRate);
 
   return (
     <>
-      {!isPlaceholder ? (
-        <>
-          <JsonLd
-            data={buildBreadcrumbJsonLd([
-              { name: "Home", path: "/" },
-              { name: "Cars", path: "/cars" },
-              { name: car.name, path: `/cars/${car.slug}` },
-            ])}
-          />
-          <JsonLd data={buildCarProductJsonLd(car)} />
-        </>
-      ) : null}
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Cars", path: "/cars" },
+          { name: car.name, path: `/cars/${car.slug}` },
+        ])}
+      />
+      <JsonLd data={buildCarProductJsonLd(car)} />
       <Section surface="paper" spacing="compact">
         <Container>
           <div className="mb-4 md:mb-6">
@@ -135,14 +120,6 @@ export default async function CarDetailPage({
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-3">
                   <Label tone="rust">{CAR_CATEGORY_LABELS[car.category]}</Label>
-                  {isDev && isPlaceholder ? (
-                    <Label
-                      tone="muted"
-                      className="border border-rule bg-mist px-2 py-0.5"
-                    >
-                      Placeholder
-                    </Label>
-                  ) : null}
                 </div>
 
                 <h1 className="font-display text-48 font-normal leading-[1.06] tracking-[-0.02em] text-ink">

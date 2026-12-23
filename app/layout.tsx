@@ -29,10 +29,12 @@ const dmMono = DM_Mono({
   variable: "--font-dm-mono",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
   title: copy.meta.home.title,
   description: copy.meta.home.description,
-  metadataBase: new URL(getSiteUrl()),
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   openGraph: {
     locale: "en_IN",
     type: "website",

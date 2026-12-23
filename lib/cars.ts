@@ -6,6 +6,7 @@ import {
   parseCarRows,
   type PublicUrlResolver,
 } from "@/lib/cars-schema";
+import { isPlaceholderSlug } from "@/lib/seo";
 import {
   CARS_STORAGE_BUCKET,
   tryCreateSupabaseServerClient,
@@ -72,7 +73,9 @@ async function fetchActiveCars(
       return [];
     }
 
-    return parseCarRows(data, createImageUrlResolver(supabase));
+    return parseCarRows(data, createImageUrlResolver(supabase)).filter(
+      (car) => !isPlaceholderSlug(car.slug)
+    );
   } catch (err) {
     console.error("[cars] Unexpected error fetching cars:", err);
     if (throwOnError) {
@@ -110,7 +113,7 @@ async function fetchCarBySlug(
   { throwOnError = false }: { throwOnError?: boolean } = {}
 ): Promise<Car | null> {
   const cleanSlug = slug.trim();
-  if (!cleanSlug) {
+  if (!cleanSlug || isPlaceholderSlug(cleanSlug)) {
     return null;
   }
 
@@ -218,7 +221,9 @@ export async function getAllSlugs(): Promise<string[]> {
         });
         continue;
       }
-      slugs.push(parsed.data.slug);
+      if (!isPlaceholderSlug(parsed.data.slug)) {
+        slugs.push(parsed.data.slug);
+      }
     }
 
     return slugs;

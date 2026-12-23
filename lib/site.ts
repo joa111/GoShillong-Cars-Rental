@@ -1,9 +1,18 @@
-// TODO (client): Instagram, domain.
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? "";
+const vercelProdHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ?? "";
+
+const resolvedSiteUrl =
+  rawSiteUrl && !rawSiteUrl.includes("example.com")
+    ? rawSiteUrl
+    : vercelProdHost
+      ? `https://${vercelProdHost}`
+      : null;
+
 // Anything set to null must be hidden in the UI, never rendered as a dead link.
 export const site = {
     name: "GoShillong Cars Rental",
     shortName: "GoShillong",
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com", // TODO real domain
+    url: resolvedSiteUrl as string | null,
     phone: "+918732072004",
     phoneDisplay: "+91 87320 72004",
     whatsapp: "918732072004",

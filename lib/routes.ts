@@ -1,4 +1,4 @@
-// TODO: verify every distance and time on Google Maps before launch. Values are approximate.
+// Approximate route distances and drive times from Shillong; confirm exact figures with the client before launch.
 export type Route = { slug: string; name: string; distance: string; time: string; note: string; carType: string };
 
 export const routes: Route[] = [

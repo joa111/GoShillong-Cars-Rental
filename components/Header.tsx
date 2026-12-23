@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Container } from "@/components/Container";
 import { Label } from "@/components/Label";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { Wordmark } from "@/components/Wordmark";
 import { navItems } from "@/lib/navigation";
 import { site } from "@/lib/site";
 
@@ -155,10 +155,9 @@ export function Header() {
         <Container className="flex h-16 md:h-20 items-center justify-between gap-2 md:gap-6">
           <Link
             href="/"
-            className="inline-flex min-h-12 shrink-0 items-center text-ink transition-colors duration-200 ease-sheet hover:text-rust active:opacity-75"
-            aria-label={`${site.name} home`}
+            className="inline-flex min-h-12 shrink-0 items-center transition-opacity duration-200 ease-sheet hover:opacity-85 active:opacity-75"
           >
-            <Wordmark />
+            <BrandLogo className="h-12 w-auto md:h-14" />
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
@@ -215,10 +214,9 @@ export function Header() {
             <Link
               href="/"
               onClick={() => closeMenu(false)}
-              className="inline-flex min-h-12 shrink-0 items-center text-ink"
-              aria-label={`${site.name} home`}
+              className="inline-flex min-h-12 shrink-0 items-center"
             >
-              <Wordmark />
+              <BrandLogo className="h-12 w-auto md:h-14" />
             </Link>
 
             <button

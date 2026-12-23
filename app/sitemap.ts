@@ -12,6 +12,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   const baseUrl = getSiteUrl();
+  if (!baseUrl) {
+    return [];
+  }
   const generatedAt = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [

@@ -27,25 +27,24 @@ export default async function HomePage() {
   const cars = await getCars();
   const pickupLine = site.address ?? copy.closing.pickupPending;
   const deliveryLine = `Delivery within ${site.serviceArea}`;
-  const isDev = process.env.NODE_ENV === "development";
 
   return (
     <>
       <JsonLd data={buildAutoRentalJsonLd()} />
-      {/* 1. HERO — asymmetric 7/5 split with bleeding 4:5 photo overlapping Section 2 */}
+      {/* 1. HERO — real HTML copy in clear zone; <picture> swaps mobile and desktop WebP artwork */}
       <section
         aria-labelledby="hero-heading"
-        className="relative overflow-x-clip border-b border-rule bg-paper pt-5 pb-6 text-ink md:pt-14 md:pb-0 lg:pt-16"
+        className="relative overflow-hidden border-b border-rule bg-paper pt-5 pb-0 text-ink md:flex md:min-h-[55.82vw] md:items-center md:py-8"
       >
-        <Container>
+        <Container className="relative z-10 w-full">
           <div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-6">
-            <div className="space-y-3 md:col-span-7 md:col-start-1 md:row-start-1 md:space-y-6">
+            <div className="space-y-3 md:col-span-5 md:col-start-1 md:row-start-1 md:space-y-5">
               <Label tone="rust" className="block">
                 {copy.hero.label}
               </Label>
               <h1
                 id="hero-heading"
-                className="font-display text-112 font-normal leading-[1.02] tracking-[-0.02em] text-ink"
+                className="font-display text-72 xl:text-112 font-normal leading-[1.02] tracking-[-0.02em] text-ink"
               >
                 {copy.hero.title}
               </h1>
@@ -63,16 +62,8 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="relative z-10 mt-5 md:col-span-5 md:col-start-8 md:row-start-1 md:row-span-2 md:mt-0 md:self-start md:-mb-16">
-              <div className="-mx-4 w-[calc(100%+2rem)] md:mx-0 md:w-[calc(100%+max(1.5rem,50vw-40rem+1.5rem))]">
-                <div className="relative flex aspect-[4/5] w-full items-end overflow-hidden border-y border-rule bg-mist p-4 md:border-y md:border-l md:border-r-0 md:p-6">
-                  <Label tone="muted">{copy.hero.label}</Label>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 border-t border-rule pt-4 md:col-span-7 md:col-start-1 md:row-start-2 md:mt-10 md:self-end md:pb-8">
-              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 lg:flex lg:flex-wrap lg:items-baseline lg:justify-between lg:gap-x-5">
+            <div className="mt-6 border-t border-rule pt-4 md:col-span-5 md:col-start-1 md:row-start-2 md:mt-8 md:self-end">
+              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 md:grid-cols-1 lg:flex lg:flex-wrap lg:items-baseline lg:justify-between lg:gap-x-5">
                 <li>
                   <Label tone="muted">{pickupLine}</Label>
                 </li>
@@ -86,13 +77,33 @@ export default async function HomePage() {
             </div>
           </div>
         </Container>
+
+        <div className="mt-4 w-full md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:z-0 md:mt-0">
+          <picture className="block w-full">
+            <source
+              media="(min-width: 768px)"
+              srcSet="/brand/hero-desktop.webp"
+              width={2560}
+              height={1429}
+            />
+            <img
+              src="/brand/hero-mobile.webp"
+              alt=""
+              width={1080}
+              height={956}
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+              className="block h-auto w-full"
+            />
+          </picture>
+        </div>
       </section>
 
       {/* 2. FLEET INDEX — sticky left heading/preview + ruled car rows */}
       <Section
         surface="paper"
         aria-labelledby="fleet-heading"
-        className="pt-16 pb-section md:pt-28 lg:pt-32"
       >
         <Container>
           <FleetIndex cars={cars} />
@@ -292,25 +303,8 @@ export default async function HomePage() {
         </Container>
       </Section>
 
-      {/* 6. REVIEWS — hidden in production when empty; dashed placeholder in dev */}
-      {reviews.length === 0 ? (
-        isDev ? (
-          <Section
-            surface="paper"
-            spacing="compact"
-            ruled
-            aria-label={copy.reviews.title}
-          >
-            <Container>
-              <div className="border border-dashed border-rule p-6">
-                <Label tone="muted">
-                  Reviews placeholder (hidden in production)
-                </Label>
-              </div>
-            </Container>
-          </Section>
-        ) : null
-      ) : (
+      {/* 6. REVIEWS — hidden when empty */}
+      {reviews.length === 0 ? null : (
         <Section surface="paper" ruled aria-labelledby="reviews-heading">
           <Container>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-6">

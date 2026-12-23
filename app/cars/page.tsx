@@ -45,8 +45,6 @@ export default async function CarsPage({
     hasError = true;
   }
 
-  const isDev = process.env.NODE_ENV === "development";
-
   return (
     <>
       <JsonLd
@@ -161,7 +159,6 @@ export default async function CarsPage({
           <ul className="divide-y divide-rule border-b border-rule">
             {cars.map((car, index) => {
               const leadImage = car.images[0] ?? null;
-              const isPlaceholder = car.slug.startsWith("placeholder-");
 
               return (
                 <li key={car.id} className="group relative py-8 md:py-10">
@@ -190,14 +187,6 @@ export default async function CarsPage({
                           </Label>
                           {car.seats !== null ? (
                             <Label tone="muted">{car.seats} seats</Label>
-                          ) : null}
-                          {isDev && isPlaceholder ? (
-                            <Label
-                              tone="muted"
-                              className="border border-rule bg-mist px-2 py-0.5"
-                            >
-                              Placeholder
-                            </Label>
                           ) : null}
                         </div>
 

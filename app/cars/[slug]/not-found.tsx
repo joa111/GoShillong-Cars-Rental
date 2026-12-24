@@ -27,7 +27,7 @@ export default function CarNotFound() {
               />
               <Link
                 href="/cars"
-                className="link-slide text-14 font-medium text-ink"
+                className="link-slide self-start text-14 font-medium text-ink sm:self-auto"
               >
                 {copy.hero.secondary}
               </Link>

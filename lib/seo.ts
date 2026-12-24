@@ -61,9 +61,9 @@ export function buildPageMetadata({
 export function buildCarMetaDescription(car: Car): string {
   const cleanSummary = car.summary.trim().replace(/[.]+$/, "");
   if (car.dailyRate > 0) {
-    return `${cleanSummary}. ₹${car.dailyRate.toLocaleString("en-IN")} per day. Self-drive car rental in Shillong, Meghalaya — book on WhatsApp.`;
+    return `${cleanSummary}. ₹${car.dailyRate.toLocaleString("en-IN")} per day from ${site.name} in Shillong, Meghalaya — book on WhatsApp.`;
   }
-  return `${cleanSummary}. Self-drive car rental in Shillong, Meghalaya — message us on WhatsApp for rates and dates.`;
+  return `${cleanSummary}. Self-drive car rental from ${site.name} in Shillong, Meghalaya — message us on WhatsApp for rates and dates.`;
 }
 
 export function buildAutoRentalJsonLd() {

@@ -18,7 +18,7 @@ export function Footer() {
               href="/"
               className="inline-flex min-h-12 items-center transition-opacity duration-200 ease-sheet hover:opacity-85 active:opacity-75"
             >
-              <BrandLogo className="h-16 w-auto md:h-20" />
+              <BrandLogo className="h-11 w-auto md:h-14" />
             </Link>
             <p className="max-w-[62ch] text-14 text-ink-2">
               {site.name} · {site.locality}, {site.region}

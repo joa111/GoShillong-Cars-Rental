@@ -18,8 +18,8 @@ export function BrandLogo({
     <img
       src={src}
       alt="GoShillong Cars Rental"
-      width={2006}
-      height={1337}
+      width={1390}
+      height={436}
       className={className}
     />
   );

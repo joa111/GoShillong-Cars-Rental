@@ -93,13 +93,13 @@ export default function RentalTermsFaqPage() {
               >
                 <a
                   href={`#${term.id}`}
-                  className="group flex min-h-14 items-baseline justify-between gap-6 py-4 text-ink transition-colors duration-200 ease-sheet hover:text-rust focus-visible:text-rust"
+                  className="group flex min-h-14 items-baseline justify-between gap-6 py-4 text-ink transition-colors duration-200 ease-sheet"
                 >
                   <div className="flex items-baseline gap-4">
                     <Label
                       aria-hidden
                       tone="muted"
-                      className="shrink-0 group-hover:text-rust"
+                      className="shrink-0 group-hover:text-ink group-focus-visible:text-ink"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </Label>
@@ -206,13 +206,13 @@ export default function RentalTermsFaqPage() {
               />
               <Link
                 href="/how-it-works"
-                className="link-slide text-14 font-medium text-paper"
+                className="link-slide self-start text-14 font-medium text-paper sm:self-auto"
               >
                 How it works
               </Link>
               <Link
                 href="/cars"
-                className="link-slide text-14 font-medium text-paper"
+                className="link-slide self-start text-14 font-medium text-paper sm:self-auto"
               >
                 {copy.hero.secondary}
               </Link>

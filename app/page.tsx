@@ -38,7 +38,7 @@ export default async function HomePage() {
       >
         <Container className="relative z-10 w-full">
           <div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-6">
-            <div className="space-y-3 md:col-span-5 md:col-start-1 md:row-start-1 md:space-y-5">
+            <div className="space-y-3 md:col-span-6 md:col-start-1 md:row-start-1 md:space-y-5 lg:col-span-5">
               <Label tone="rust" className="block">
                 {copy.hero.label}
               </Label>
@@ -62,7 +62,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="mt-6 border-t border-rule pt-4 md:col-span-5 md:col-start-1 md:row-start-2 md:mt-8 md:self-end">
+            <div className="mt-6 border-t border-rule pt-4 md:col-span-6 md:col-start-1 md:row-start-2 md:mt-8 md:self-end lg:col-span-5">
               <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 md:grid-cols-1 lg:flex lg:flex-wrap lg:items-baseline lg:justify-between lg:gap-x-5">
                 <li>
                   <Label tone="muted">{pickupLine}</Label>
@@ -83,8 +83,8 @@ export default async function HomePage() {
             <source
               media="(min-width: 768px)"
               srcSet="/brand/hero-desktop.webp"
-              width={2560}
-              height={1429}
+              width={1920}
+              height={1072}
             />
             <img
               src="/brand/hero-mobile.webp"
@@ -378,7 +378,7 @@ export default async function HomePage() {
               />
               <a
                 href={`tel:${site.phone}`}
-                className="link-slide text-14 font-medium text-ink"
+                className="link-slide self-start text-14 font-medium text-ink sm:self-auto"
               >
                 {copy.closing.call}
               </a>
@@ -387,7 +387,7 @@ export default async function HomePage() {
                   href={site.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-slide text-14 font-medium text-ink"
+                  className="link-slide self-start text-14 font-medium text-ink sm:self-auto"
                 >
                   {copy.closing.directions}
                 </a>

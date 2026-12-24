@@ -157,7 +157,7 @@ export function Header() {
             href="/"
             className="inline-flex min-h-12 shrink-0 items-center transition-opacity duration-200 ease-sheet hover:opacity-85 active:opacity-75"
           >
-            <BrandLogo className="h-12 w-auto md:h-14" />
+            <BrandLogo className="h-9 w-auto md:h-10" />
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
@@ -216,7 +216,7 @@ export function Header() {
               onClick={() => closeMenu(false)}
               className="inline-flex min-h-12 shrink-0 items-center"
             >
-              <BrandLogo className="h-12 w-auto md:h-14" />
+              <BrandLogo className="h-9 w-auto md:h-10" />
             </Link>
 
             <button

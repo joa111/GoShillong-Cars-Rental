@@ -1,13 +1,21 @@
-import { getCarBySlug } from "@/lib/cars";
+import { getAllSlugs, getCarBySlug } from "@/lib/cars";
 import { copy } from "@/lib/copy";
 import { formatDailyRate } from "@/lib/format";
 import { OG_CONTENT_TYPE, OG_IMAGE_SIZE, renderOgImage } from "@/lib/og";
 import { site } from "@/lib/site";
 import { CAR_CATEGORY_LABELS } from "@/types/car";
 
-export const alt = "Car rental in Shillong | GoShillong";
+export const alt = "Car rental in Shillong | GoShillong Cars Rental";
 export const size = OG_IMAGE_SIZE;
 export const contentType = OG_CONTENT_TYPE;
+
+export async function generateStaticParams() {
+  const slugs = await getAllSlugs();
+  if (slugs.length === 0) {
+    return [{ slug: "__empty__" }];
+  }
+  return slugs.map((slug) => ({ slug }));
+}
 
 export default async function OpenGraphImage({
   params,

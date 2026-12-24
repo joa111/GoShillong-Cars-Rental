@@ -205,13 +205,13 @@ export default function HowItWorksPage() {
               />
               <Link
                 href="/rental-terms-faq"
-                className="link-slide text-14 font-medium text-ink"
+                className="link-slide self-start text-14 font-medium text-ink sm:self-auto"
               >
                 {copy.before.linkText}
               </Link>
               <Link
                 href="/routes"
-                className="link-slide text-14 font-medium text-ink"
+                className="link-slide self-start text-14 font-medium text-ink sm:self-auto"
               >
                 {copy.routes.title}
               </Link>

@@ -10,14 +10,24 @@ import { copy } from "@/lib/copy";
 
 export default function CarsError({
   error,
+  retry,
   reset,
 }: {
-  error: Error & { digest?: string };
-  reset: () => void;
+  error: unknown;
+  retry?: () => void;
+  reset?: () => void;
 }) {
   useEffect(() => {
     console.error("[cars] Route error:", error);
   }, [error]);
+
+  const handleRetry = () => {
+    if (retry) {
+      retry();
+      return;
+    }
+    reset?.();
+  };
 
   return (
     <Section surface="paper">
@@ -42,14 +52,14 @@ export default function CarsError({
               />
               <button
                 type="button"
-                onClick={reset}
+                onClick={handleRetry}
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-button border border-ink bg-paper px-5 py-3 text-14 font-medium leading-none text-ink transition-colors duration-200 ease-sheet hover:bg-ink hover:text-paper active:border-pine active:bg-pine active:text-paper sm:w-auto"
               >
                 Try again
               </button>
               <Link
                 href="/"
-                className="link-slide text-14 font-medium text-ink"
+                className="link-slide self-start text-14 font-medium text-ink sm:self-auto"
               >
                 Back to home
               </Link>

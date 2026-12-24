@@ -27,7 +27,7 @@ export default function NotFound() {
               />
               <Link
                 href="/"
-                className="link-slide text-14 font-medium text-ink"
+                className="link-slide self-start text-14 font-medium text-ink sm:self-auto"
               >
                 Back to home
               </Link>

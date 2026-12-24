@@ -55,24 +55,24 @@ export const copy = {
     },
     meta: {
         home: {
-            title: "Car Rental in Shillong | GoShillong",
-            description: "Rent a car in Shillong, open 24 hours. Daily rates, no kilometre limit, delivery anywhere in Meghalaya. Book on WhatsApp.",
+            title: "Car Rental in Shillong | GoShillong Cars Rental",
+            description: "Rent a car in Shillong with GoShillong Cars Rental, open 24 hours. Daily rates, no kilometre limit, delivery anywhere in Meghalaya. Book on WhatsApp.",
         },
         cars: {
-            title: "Cars for Rent in Shillong | GoShillong",
-            description: "See the cars available for rent in Shillong. Daily rates, hourly and weekly on request. Message us on WhatsApp.",
+            title: "Cars for Rent in Shillong | GoShillong Cars Rental",
+            description: "See the cars available for rent in Shillong from GoShillong Cars Rental. Daily rates, hourly and weekly on request. Message us on WhatsApp.",
         },
         routes: {
-            title: "Drives from Shillong: Cherrapunji, Dawki, Mawlynnong | GoShillong",
-            description: "Approximate distances, drive times and car suggestions for popular trips from Shillong.",
+            title: "Drives from Shillong: Cherrapunji, Dawki, Mawlynnong | GoShillong Cars Rental",
+            description: "Approximate distances, drive times and car suggestions from GoShillong Cars Rental for popular trips from Shillong.",
         },
         how: {
-            title: "How Car Rental Works | GoShillong",
-            description: "Choose a car, send your dates on WhatsApp, collect it or have it delivered anywhere in Meghalaya.",
+            title: "How Car Rental Works | GoShillong Cars Rental",
+            description: "Choose a car from GoShillong Cars Rental, send your dates on WhatsApp, collect it or have it delivered anywhere in Meghalaya.",
         },
         terms: {
-            title: "Rental Terms and FAQ | GoShillong",
-            description: "Minimum age, documents, deposit, fuel, cancellation and late return rules for GoShillong car rentals.",
+            title: "Rental Terms and FAQ | GoShillong Cars Rental",
+            description: "Minimum age, documents, deposit, fuel, cancellation and late return rules for GoShillong Cars Rental.",
         },
         contact: {
             title: `Contact ${site.name}`,

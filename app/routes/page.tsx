@@ -205,7 +205,7 @@ export default function RoutesPage() {
               />
               <Link
                 href="/cars"
-                className="link-slide text-14 font-medium text-paper"
+                className="link-slide self-start text-14 font-medium text-paper sm:self-auto"
               >
                 {copy.hero.secondary}
               </Link>

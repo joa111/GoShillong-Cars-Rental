@@ -50,7 +50,7 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${car.name} Rental in Shillong | ${site.shortName}`;
+  const title = `${car.name} Rental in Shillong | ${site.name}`;
 
   return buildPageMetadata({
     title,

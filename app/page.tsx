@@ -10,7 +10,6 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getCars } from "@/lib/cars";
 import { copy } from "@/lib/copy";
 import { reviews } from "@/lib/reviews";
-import { routes } from "@/lib/routes";
 import { buildAutoRentalJsonLd, buildPageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { beforeYouCome } from "@/lib/terms";
@@ -23,189 +22,195 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+function MapPinIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+
 export default async function HomePage() {
   const cars = await getCars();
   const pickupLine = site.address ?? copy.closing.pickupPending;
-  const deliveryLine = `Delivery within ${site.serviceArea}`;
 
   return (
     <>
       <JsonLd data={buildAutoRentalJsonLd()} />
-      {/* 1. HERO — real HTML copy in clear zone; <picture> swaps mobile and desktop WebP artwork */}
-      <section
-        aria-labelledby="hero-heading"
-        className="relative overflow-hidden border-b border-rule bg-paper pt-5 pb-0 text-ink md:flex md:min-h-[55.82vw] md:items-center md:py-8"
-      >
-        <Container className="relative z-10 w-full">
-          <div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-6">
-            <div className="space-y-3 md:col-span-6 md:col-start-1 md:row-start-1 md:space-y-5 lg:col-span-5">
-              <Label tone="rust" className="block">
-                {copy.hero.label}
-              </Label>
-              <h1
-                id="hero-heading"
-                className="font-display text-72 xl:text-112 font-normal leading-[1.02] tracking-[-0.02em] text-ink"
-              >
-                {copy.hero.title}
-              </h1>
-              <p className="max-w-[54ch] text-17 text-ink-2">
-                {copy.hero.body}
-              </p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 md:pt-2">
-                <WhatsAppButton label={copy.hero.primary} />
-                <Link
-                  href="/cars"
-                  className="link-slide text-14 font-medium text-ink"
-                >
-                  {copy.hero.secondary}
-                </Link>
-              </div>
-            </div>
-
-            <div className="mt-6 border-t border-rule pt-4 md:col-span-6 md:col-start-1 md:row-start-2 md:mt-8 md:self-end lg:col-span-5">
-              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4 md:grid-cols-1 lg:flex lg:flex-wrap lg:items-baseline lg:justify-between lg:gap-x-5">
-                <li>
-                  <Label tone="muted">{pickupLine}</Label>
-                </li>
-                <li>
-                  <Label tone="muted">{site.hoursLabel}</Label>
-                </li>
-                <li>
-                  <Label tone="muted">{deliveryLine}</Label>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </Container>
-
-        <div className="mt-4 w-full md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:z-0 md:mt-0">
-          <picture className="block w-full">
-            <source
-              media="(min-width: 768px)"
-              srcSet="/brand/hero-desktop.webp"
+      <div className="relative grid grid-cols-1 overflow-x-clip bg-paper">
+        {/* Decorative map layer spanning the hero and spilling softly into the top of Fleet */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none relative z-0 col-start-1 row-start-1 self-stretch"
+        >
+          <div className="inset-x-0 bottom-[-60px] h-[180px] absolute md:top-0 md:bottom-[-120px] md:h-auto lg:bottom-[-160px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/hero-desktop.webp"
+              alt=""
               width={1920}
               height={1072}
-            />
-            <img
-              src="/brand/hero-mobile.webp"
-              alt=""
-              width={1080}
-              height={956}
               loading="eager"
               fetchPriority="high"
               decoding="sync"
-              className="block h-auto w-full"
+              className="hero-map-mask block h-full w-full object-cover object-center opacity-60 md:object-[46%_center] md:opacity-100"
             />
-          </picture>
-        </div>
-      </section>
 
-      {/* 2. FLEET INDEX — sticky left heading/preview + ruled car rows */}
-      <Section
-        surface="paper"
-        aria-labelledby="fleet-heading"
-      >
-        <Container>
-          <FleetIndex cars={cars} />
-        </Container>
-      </Section>
-
-      {/* 3. ROUTES — full-width dark pine band with horizontal ruled route sheet */}
-      <Section surface="pine" aria-labelledby="routes-heading">
-        <Container>
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-[58ch] space-y-3">
-              <Label tone="on-dark" className="block">
-                {copy.routes.label}
-              </Label>
-              <h2
-                id="routes-heading"
-                className="font-display text-48 font-normal leading-[1.06] tracking-[-0.02em] text-paper"
-              >
-                {copy.routes.title}
-              </h2>
-              <p className="text-17 text-mist">{copy.routes.intro}</p>
-            </div>
-
-            <Link
-              href="/routes"
-              className="link-slide self-start text-14 font-medium text-paper md:self-end"
+            {/* Mobile route trail in exact 1920x1072 artwork coordinates so it joins the raster route 1:1 */}
+            <svg
+              viewBox="0 0 1920 1072"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+              className="pointer-events-none absolute inset-0 h-full w-full md:hidden"
             >
-              Route guide
-            </Link>
-          </div>
-
-          <ul className="mt-8 divide-y divide-rule-dark border-t border-b border-rule-dark lg:hidden">
-            {routes.map((route, index) => (
-              <li key={route.slug} className="py-5">
-                <Reveal
-                  delayMs={Math.min(index, 3) * 40}
-                  className="space-y-2"
+              <defs>
+                <linearGradient
+                  id="route-trail-mobile"
+                  x1="1496"
+                  y1="792"
+                  x2="740"
+                  y2="880"
+                  gradientUnits="userSpaceOnUse"
                 >
-                  <h3 className="font-display text-32 font-normal leading-[1.1] tracking-[-0.02em] text-paper">
-                    {route.name}
-                  </h3>
-                  <div className="flex flex-wrap gap-x-4 gap-y-1">
-                    <Label tone="on-dark">{route.distance}</Label>
-                    <Label tone="on-dark">{route.time}</Label>
-                  </div>
-                  <p className="text-17 text-mist">{route.note}</p>
-                  <Label tone="on-dark" className="block pt-1">
-                    {route.carType}
-                  </Label>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+                  <stop offset="0%" stopColor="#B5482A" stopOpacity="0" />
+                  <stop offset="16%" stopColor="#B5482A" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#B5482A" stopOpacity="0.95" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 1496 792 C 1468 818 1456 854 1414 872 C 1368 892 1308 888 1220 888 C 1060 888 890 884 740 880"
+                stroke="url(#route-trail-mobile)"
+                strokeWidth="10"
+                strokeLinecap="round"
+              />
+              <circle cx="740" cy="880" r="17" fill="#B5482A" />
+            </svg>
 
-          <div className="mt-10 hidden lg:block">
-            <table className="w-full border-collapse border-t border-b border-rule-dark text-left">
-              <thead className="border-b border-rule-dark">
-                <tr>
-                  <th scope="col" className="py-3 pr-6 font-normal">
-                    <Label tone="on-dark">Route</Label>
-                  </th>
-                  <th scope="col" className="py-3 pr-6 font-normal">
-                    <Label tone="on-dark">Distance</Label>
-                  </th>
-                  <th scope="col" className="py-3 pr-6 font-normal">
-                    <Label tone="on-dark">Time</Label>
-                  </th>
-                  <th scope="col" className="py-3 pr-6 font-normal">
-                    <Label tone="on-dark">Notes</Label>
-                  </th>
-                  <th scope="col" className="py-3 font-normal text-right">
-                    <Label tone="on-dark">Car</Label>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-rule-dark">
-                {routes.map((route) => (
-                  <tr key={route.slug} className="align-baseline">
-                    <td className="py-5 pr-6 font-display text-22 lg:text-32 font-normal leading-[1.15] tracking-[-0.01em] text-paper">
-                      {route.name}
-                    </td>
-                    <td className="py-5 pr-6 whitespace-nowrap">
-                      <Label tone="on-dark">{route.distance}</Label>
-                    </td>
-                    <td className="py-5 pr-6 whitespace-nowrap">
-                      <Label tone="on-dark">{route.time}</Label>
-                    </td>
-                    <td className="max-w-[38ch] py-5 pr-6 text-17 text-mist">
-                      {route.note}
-                    </td>
-                    <td className="min-w-[13rem] py-5 text-right">
-                      <Label tone="on-dark">{route.carType}</Label>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            {/* Desktop/tablet route trail continuing past the faded contours to end near "The cars" */}
+            <div className="pointer-events-none hidden md:block absolute inset-x-0 bottom-0 mx-auto w-full max-w-site px-6">
+              <div className="relative h-[180px] w-full lg:h-[220px]">
+                <svg
+                  viewBox="0 0 1232 230"
+                  fill="none"
+                  preserveAspectRatio="xMidYMax meet"
+                  className="absolute inset-x-0 bottom-0 h-[180px] w-full lg:h-[220px]"
+                >
+                  <defs>
+                    <linearGradient
+                      id="route-trail-desktop"
+                      x1="820"
+                      y1="14"
+                      x2="305"
+                      y2="136"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop offset="0%" stopColor="#B5482A" stopOpacity="0" />
+                      <stop offset="22%" stopColor="#B5482A" stopOpacity="0.45" />
+                      <stop offset="70%" stopColor="#B5482A" stopOpacity="0.32" />
+                      <stop offset="100%" stopColor="#B5482A" stopOpacity="0.48" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M 820 14 C 725 46 610 54 490 70 C 405 82 348 102 305 136"
+                    stroke="url(#route-trail-desktop)"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                  />
+                  <circle
+                    cx="305"
+                    cy="136"
+                    r="3.75"
+                    fill="#B5482A"
+                    fillOpacity="0.55"
+                  />
+                </svg>
+              </div>
+            </div>
           </div>
-        </Container>
-      </Section>
+        </div>
 
-      {/* 4. HOW IT WORKS — split layout with sticky headline + large mono numeral steps */}
+        {/* 1. HERO — real HTML copy in clear zone; no overflow:hidden so map spills cleanly */}
+        <section
+          aria-labelledby="hero-heading"
+          className="relative z-10 col-start-1 row-start-1 pb-[120px] text-ink md:pb-4 lg:pb-6"
+        >
+          <Container className="w-full pt-8 md:pt-8 lg:pt-10 xl:pt-12">
+            <div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-6">
+              <div className="md:col-span-6 md:col-start-1 md:row-start-1 md:space-y-4 lg:col-span-5">
+                <h1
+                  id="hero-heading"
+                  className="hero-headline font-display font-normal leading-[1.02] tracking-[-0.02em] text-ink"
+                >
+                  {copy.hero.title}
+                </h1>
+                <p className="mt-4 max-w-[54ch] text-17 text-ink-2 md:mt-0">
+                  {copy.hero.body}
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-0 md:pt-2">
+                  <span data-hero-cta className="inline-flex">
+                    <WhatsAppButton label={copy.hero.primary} />
+                  </span>
+                  <Link
+                    href="/cars"
+                    className="link-slide text-14 font-medium text-ink"
+                  >
+                    {copy.hero.secondary}
+                  </Link>
+                </div>
+              </div>
+
+              <div className="mt-8 border-t border-rule pt-3.5 md:col-span-6 md:col-start-1 md:row-start-2 md:mt-6 lg:col-span-5">
+                <div className="space-y-1">
+                  <p className="text-[13px] leading-[1.4] text-ink-2 md:hidden">
+                    Centre Nongrim Hills, Shillong
+                  </p>
+                  <p className="hidden text-[13px] leading-[1.4] text-ink-2 md:block">
+                    {pickupLine}
+                  </p>
+                  {site.mapsUrl ? (
+                    <a
+                      href={site.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-prose inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-ink md:min-h-0 md:py-0.5"
+                    >
+                      <MapPinIcon />
+                      <span>Find our office on Google Maps</span>
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* 2. FLEET INDEX — sticky left heading/preview + ruled car rows; transparent so spilled map shows behind */}
+        <Section
+          surface="paper"
+          transparent
+          spacing="none"
+          aria-labelledby="fleet-heading"
+          className="relative z-10 col-start-1 row-start-2 pt-10 pb-section md:pt-10 lg:pt-12"
+        >
+          <Container>
+            <FleetIndex cars={cars} />
+          </Container>
+        </Section>
+      </div>
+
+      {/* 3. HOW IT WORKS — split layout with sticky headline + large mono numeral steps */}
       <Section surface="mist" aria-labelledby="how-heading">
         <Container>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-6">

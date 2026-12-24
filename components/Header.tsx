@@ -53,6 +53,8 @@ const FOCUSABLE_SELECTOR =
 export function Header() {
   const pathname = usePathname();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const [heroCtaHidden, setHeroCtaHidden] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const isOpen = openForPath === pathname;
 
   const headerRef = useRef<HTMLElement | null>(null);
@@ -68,6 +70,36 @@ export function Header() {
       });
     }
   }, []);
+
+  // Track mobile viewport (< 768px) and observe the hero WhatsApp CTA without layout shift
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const syncMobile = () => setIsMobile(mobileQuery.matches);
+    syncMobile();
+    mobileQuery.addEventListener("change", syncMobile);
+
+    const heroCta = document.querySelector("[data-hero-cta]");
+    if (!heroCta) {
+      const frame = requestAnimationFrame(() => setHeroCtaHidden(true));
+      return () => {
+        cancelAnimationFrame(frame);
+        mobileQuery.removeEventListener("change", syncMobile);
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setHeroCtaHidden(!entry.isIntersecting);
+      },
+      { rootMargin: "-64px 0px 0px 0px", threshold: 0 }
+    );
+    observer.observe(heroCta);
+
+    return () => {
+      observer.disconnect();
+      mobileQuery.removeEventListener("change", syncMobile);
+    };
+  }, [pathname]);
 
   // Body scroll lock, background inertness, Esc key, focus trap, and desktop resize close
   useEffect(() => {
@@ -155,9 +187,10 @@ export function Header() {
         <Container className="flex h-16 md:h-20 items-center justify-between gap-2 md:gap-6">
           <Link
             href="/"
+            aria-label="GoShillong Cars Rental"
             className="inline-flex min-h-12 shrink-0 items-center transition-opacity duration-200 ease-sheet hover:opacity-85 active:opacity-75"
           >
-            <BrandLogo className="h-9 w-auto md:h-10" />
+            <BrandLogo variant="header" />
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
@@ -181,7 +214,17 @@ export function Header() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <WhatsAppButton label="WhatsApp" className="px-3.5 md:px-5" />
+            <div
+              aria-hidden={isMobile && !heroCtaHidden ? true : undefined}
+              inert={isMobile && !heroCtaHidden ? true : undefined}
+              className={`transition-opacity duration-300 ease-sheet ${
+                heroCtaHidden || pathname !== "/"
+                  ? "opacity-100 pointer-events-auto"
+                  : "opacity-0 pointer-events-none md:opacity-100 md:pointer-events-auto"
+              }`}
+            >
+              <WhatsAppButton label="WhatsApp" className="px-3.5 md:px-5" />
+            </div>
 
             <button
               ref={toggleButtonRef}
@@ -213,10 +256,11 @@ export function Header() {
           <Container className="flex h-16 md:h-20 items-center justify-between gap-2">
             <Link
               href="/"
+              aria-label="GoShillong Cars Rental"
               onClick={() => closeMenu(false)}
               className="inline-flex min-h-12 shrink-0 items-center"
             >
-              <BrandLogo className="h-9 w-auto md:h-10" />
+              <BrandLogo variant="header" />
             </Link>
 
             <button

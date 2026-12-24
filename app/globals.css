@@ -116,6 +116,46 @@ body {
   font-optical-sizing: auto;
 }
 
+/* Hero headline scales by both viewport width and height so CTA stays above the fold at 1366x650 */
+.hero-headline {
+  font-size: clamp(2.75rem, min(1.25rem + 5.2vw, 0.5rem + 9vh), 6.5rem);
+}
+
+/* Organic elliptical fade for hero topographic artwork flowing into Fleet */
+.hero-map-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 92% 46% at 70% 42%,
+    black 34%,
+    rgba(0, 0, 0, 0.5) 60%,
+    transparent 88%
+  );
+  mask-image: radial-gradient(
+    ellipse 92% 46% at 70% 42%,
+    black 34%,
+    rgba(0, 0, 0, 0.5) 60%,
+    transparent 88%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-map-mask {
+    -webkit-mask-image: radial-gradient(
+      ellipse 76% 74% at 86% 24%,
+      black 26%,
+      rgba(0, 0, 0, 0.52) 48%,
+      rgba(0, 0, 0, 0.16) 72%,
+      transparent 94%
+    );
+    mask-image: radial-gradient(
+      ellipse 76% 74% at 86% 24%,
+      black 26%,
+      rgba(0, 0, 0, 0.52) 48%,
+      rgba(0, 0, 0, 0.16) 72%,
+      transparent 94%
+    );
+  }
+}
+
 /* Accessible focus ring: 2px rust, 2px offset (paper on dark pine sections) */
 :focus-visible {
   outline: 2px solid var(--rust);

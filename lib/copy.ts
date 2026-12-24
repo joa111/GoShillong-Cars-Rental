@@ -3,8 +3,8 @@ import { site } from "@/lib/site";
 export const copy = {
     hero: {
         label: "Shillong, Meghalaya — 1,496 m",
-        title: "Your own wheels in the hills.",
-        body: "Rent a car in Shillong, open 24 hours. Pick one, message us on WhatsApp, then collect it or have it delivered anywhere in Meghalaya.",
+        title: "GoShillong Cars Rental",
+        body: "Car rental service in Shillong, Meghalaya.",
         primary: "Message us on WhatsApp",
         secondary: "See the cars",
     },
@@ -16,11 +16,6 @@ export const copy = {
         empty: "Message us on WhatsApp for available cars",
         hourlyWeekly: "Hourly and weekly rentals available. Ask on WhatsApp for the price.",
         datesNote: "We confirm dates on WhatsApp.",
-    },
-    routes: {
-        label: "Routes",
-        title: "Roads out of Shillong",
-        intro: "A few drives worth planning. Distances and times are approximate.",
     },
     how: {
         label: "How it works",
@@ -61,10 +56,6 @@ export const copy = {
         cars: {
             title: "Cars for Rent in Shillong | GoShillong Cars Rental",
             description: "See the cars available for rent in Shillong from GoShillong Cars Rental. Daily rates, hourly and weekly on request. Message us on WhatsApp.",
-        },
-        routes: {
-            title: "Drives from Shillong: Cherrapunji, Dawki, Mawlynnong | GoShillong Cars Rental",
-            description: "Approximate distances, drive times and car suggestions from GoShillong Cars Rental for popular trips from Shillong.",
         },
         how: {
             title: "How Car Rental Works | GoShillong Cars Rental",

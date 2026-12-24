@@ -6,6 +6,7 @@ export type SectionSpacing = "default" | "compact" | "none";
 export type SectionProps = {
   id?: string;
   surface?: SectionSurface;
+  transparent?: boolean;
   spacing?: SectionSpacing;
   ruled?: boolean;
   "aria-labelledby"?: string;
@@ -21,6 +22,12 @@ const surfaceClasses: Record<SectionSurface, string> = {
   pine: "bg-pine text-paper",
 };
 
+const transparentTextClasses: Record<SectionSurface, string> = {
+  paper: "text-ink",
+  mist: "text-ink",
+  pine: "text-paper",
+};
+
 const spacingClasses: Record<SectionSpacing, string> = {
   default: "py-section",
   compact: "py-section-compact",
@@ -33,6 +40,7 @@ const spacingClasses: Record<SectionSpacing, string> = {
 export function Section({
   id,
   surface = "paper",
+  transparent = false,
   spacing = "default",
   ruled = false,
   "aria-labelledby": ariaLabelledBy,
@@ -46,6 +54,9 @@ export function Section({
       ? "border-t border-rule-dark"
       : "border-t border-rule"
     : "";
+  const surfaceClass = transparent
+    ? transparentTextClasses[surface]
+    : surfaceClasses[surface];
 
   return (
     <section
@@ -54,7 +65,7 @@ export function Section({
       aria-labelledby={ariaLabelledBy}
       aria-label={ariaLabel}
       aria-busy={ariaBusy}
-      className={`${surfaceClasses[surface]} ${spacingClasses[spacing]} ${ruleClass} ${className}`.trim()}
+      className={`${surfaceClass} ${spacingClasses[spacing]} ${ruleClass} ${className}`.trim()}
     >
       {children}
     </section>

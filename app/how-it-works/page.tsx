@@ -209,12 +209,6 @@ export default function HowItWorksPage() {
               >
                 {copy.before.linkText}
               </Link>
-              <Link
-                href="/routes"
-                className="link-slide self-start text-14 font-medium text-ink sm:self-auto"
-              >
-                {copy.routes.title}
-              </Link>
             </div>
           </div>
         </Container>

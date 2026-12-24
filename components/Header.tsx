@@ -54,7 +54,7 @@ export function Header() {
   const pathname = usePathname();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [heroCtaHidden, setHeroCtaHidden] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
   const isOpen = openForPath === pathname;
 
   const headerRef = useRef<HTMLElement | null>(null);
@@ -71,33 +71,43 @@ export function Header() {
     }
   }, []);
 
-  // Track mobile viewport (< 768px) and observe the hero WhatsApp CTA without layout shift
+  // Track mobile/tablet viewport (< 1024px) and observe the hero WhatsApp CTA without layout shift
   useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
-    const syncMobile = () => setIsMobile(mobileQuery.matches);
-    syncMobile();
-    mobileQuery.addEventListener("change", syncMobile);
+    const compactQuery = window.matchMedia("(max-width: 1023px)");
+    const tabletQuery = window.matchMedia("(min-width: 768px)");
+    const syncCompact = () => setIsCompactViewport(compactQuery.matches);
+    syncCompact();
+    compactQuery.addEventListener("change", syncCompact);
 
     const heroCta = document.querySelector("[data-hero-cta]");
     if (!heroCta) {
       const frame = requestAnimationFrame(() => setHeroCtaHidden(true));
       return () => {
         cancelAnimationFrame(frame);
-        mobileQuery.removeEventListener("change", syncMobile);
+        compactQuery.removeEventListener("change", syncCompact);
       };
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setHeroCtaHidden(!entry.isIntersecting);
-      },
-      { rootMargin: "-64px 0px 0px 0px", threshold: 0 }
-    );
-    observer.observe(heroCta);
+    let observer: IntersectionObserver | null = null;
+    const attachObserver = () => {
+      observer?.disconnect();
+      const headerHeight = tabletQuery.matches ? 80 : 64;
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          setHeroCtaHidden(!entry.isIntersecting);
+        },
+        { rootMargin: `-${headerHeight}px 0px 0px 0px`, threshold: 0 }
+      );
+      observer.observe(heroCta);
+    };
+
+    attachObserver();
+    tabletQuery.addEventListener("change", attachObserver);
 
     return () => {
-      observer.disconnect();
-      mobileQuery.removeEventListener("change", syncMobile);
+      observer?.disconnect();
+      compactQuery.removeEventListener("change", syncCompact);
+      tabletQuery.removeEventListener("change", attachObserver);
     };
   }, [pathname]);
 
@@ -215,12 +225,12 @@ export function Header() {
 
           <div className="flex shrink-0 items-center gap-2">
             <div
-              aria-hidden={isMobile && !heroCtaHidden ? true : undefined}
-              inert={isMobile && !heroCtaHidden ? true : undefined}
+              aria-hidden={isCompactViewport && !heroCtaHidden ? true : undefined}
+              inert={isCompactViewport && !heroCtaHidden ? true : undefined}
               className={`transition-opacity duration-300 ease-sheet ${
                 heroCtaHidden || pathname !== "/"
                   ? "opacity-100 pointer-events-auto"
-                  : "opacity-0 pointer-events-none md:opacity-100 md:pointer-events-auto"
+                  : "opacity-0 pointer-events-none lg:opacity-100 lg:pointer-events-auto"
               }`}
             >
               <WhatsAppButton label="WhatsApp" className="px-3.5 md:px-5" />

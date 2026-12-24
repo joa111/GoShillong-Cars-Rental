@@ -50,62 +50,39 @@ export default async function HomePage() {
     <>
       <JsonLd data={buildAutoRentalJsonLd()} />
       <div className="relative grid grid-cols-1 overflow-x-clip bg-paper">
-        {/* Decorative map layer spanning the hero and spilling softly into the top of Fleet */}
+        {/* Decorative map layer (desktop >= 1024px only; never loaded below 1024px) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none relative z-0 col-start-1 row-start-1 self-stretch"
+          className="pointer-events-none relative z-0 col-start-1 row-start-1 hidden self-stretch lg:block"
         >
-          <div className="inset-x-0 bottom-[-60px] h-[180px] absolute md:top-0 md:bottom-[-120px] md:h-auto lg:bottom-[-160px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/hero-desktop.webp"
-              alt=""
-              width={1920}
-              height={1072}
-              loading="eager"
-              fetchPriority="high"
-              decoding="sync"
-              className="hero-map-mask block h-full w-full object-cover object-center opacity-60 md:object-[46%_center] md:opacity-100"
-            />
-
-            {/* Mobile route trail in exact 1920x1072 artwork coordinates so it joins the raster route 1:1 */}
-            <svg
-              viewBox="0 0 1920 1072"
-              fill="none"
-              preserveAspectRatio="xMidYMid slice"
-              className="pointer-events-none absolute inset-0 h-full w-full md:hidden"
-            >
-              <defs>
-                <linearGradient
-                  id="route-trail-mobile"
-                  x1="1496"
-                  y1="792"
-                  x2="740"
-                  y2="880"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0%" stopColor="#B5482A" stopOpacity="0" />
-                  <stop offset="16%" stopColor="#B5482A" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#B5482A" stopOpacity="0.95" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M 1496 792 C 1468 818 1456 854 1414 872 C 1368 892 1308 888 1220 888 C 1060 888 890 884 740 880"
-                stroke="url(#route-trail-mobile)"
-                strokeWidth="10"
-                strokeLinecap="round"
+          <div className="absolute inset-x-0 top-0 bottom-[-160px]">
+            <picture className="block h-full w-full">
+              <source
+                media="(min-width: 1024px)"
+                srcSet="/brand/hero-desktop.webp"
+                width={1920}
+                height={1072}
               />
-              <circle cx="740" cy="880" r="17" fill="#B5482A" />
-            </svg>
+              <img
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                alt=""
+                width={1920}
+                height={1072}
+                loading="eager"
+                fetchPriority="high"
+                decoding="sync"
+                className="hero-map-mask block h-full w-full object-cover object-[46%_center]"
+              />
+            </picture>
 
-            {/* Desktop/tablet route trail continuing past the faded contours to end near "The cars" */}
-            <div className="pointer-events-none hidden md:block absolute inset-x-0 bottom-0 mx-auto w-full max-w-site px-6">
-              <div className="relative h-[180px] w-full lg:h-[220px]">
+            {/* Desktop route trail continuing past the faded contours to end near "The cars" */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto w-full max-w-site px-6">
+              <div className="relative h-[220px] w-full">
                 <svg
                   viewBox="0 0 1232 230"
                   fill="none"
                   preserveAspectRatio="xMidYMax meet"
-                  className="absolute inset-x-0 bottom-0 h-[180px] w-full lg:h-[220px]"
+                  className="absolute inset-x-0 bottom-0 h-[220px] w-full"
                 >
                   <defs>
                     <linearGradient
@@ -141,42 +118,73 @@ export default async function HomePage() {
           </div>
         </div>
 
-        {/* 1. HERO — real HTML copy in clear zone; no overflow:hidden so map spills cleanly */}
+        {/* 1. HERO — single column below 1024px; desktop split with map artwork at >= 1024px */}
         <section
           aria-labelledby="hero-heading"
-          className="relative z-10 col-start-1 row-start-1 pb-[120px] text-ink md:pb-4 lg:pb-6"
+          className="relative z-10 col-start-1 row-start-1 pb-0 text-ink lg:pb-6"
         >
-          <Container className="w-full pt-8 md:pt-8 lg:pt-10 xl:pt-12">
-            <div className="grid grid-cols-1 md:grid-cols-12 md:gap-x-6">
-              <div className="md:col-span-6 md:col-start-1 md:row-start-1 md:space-y-4 lg:col-span-5">
+          <Container className="w-full pt-8 lg:pt-10 xl:pt-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-x-6">
+              <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:space-y-4">
                 <h1
                   id="hero-heading"
                   className="hero-headline font-display font-normal leading-[1.02] tracking-[-0.02em] text-ink"
                 >
                   {copy.hero.title}
                 </h1>
-                <p className="mt-4 max-w-[54ch] text-17 text-ink-2 md:mt-0">
+                <p className="mt-4 max-w-[54ch] text-17 text-ink-2 lg:mt-0">
                   {copy.hero.body}
                 </p>
-                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-0 md:pt-2">
-                  <span data-hero-cta className="inline-flex">
-                    <WhatsAppButton label={copy.hero.primary} />
+                <div className="mt-6 flex flex-col gap-3 lg:mt-0 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-5 lg:gap-y-2 lg:pt-2">
+                  <span
+                    data-hero-cta
+                    className="block w-full lg:inline-flex lg:w-auto"
+                  >
+                    <WhatsAppButton
+                      label={copy.hero.primary}
+                      fullWidth
+                      className="lg:w-auto"
+                    />
                   </span>
                   <Link
                     href="/cars"
-                    className="link-slide text-14 font-medium text-ink"
+                    className="inline-flex min-h-12 w-full items-center justify-center rounded-button border border-ink bg-paper px-5 py-3 text-14 font-medium leading-none text-ink transition-colors duration-200 ease-sheet hover:bg-ink hover:text-paper active:border-pine active:bg-pine active:text-paper lg:hidden"
                   >
                     {copy.hero.secondary}
                   </Link>
+                  <span className="hidden lg:inline-flex">
+                    <Link
+                      href="/cars"
+                      className="link-slide text-14 font-medium text-ink"
+                    >
+                      {copy.hero.secondary}
+                    </Link>
+                  </span>
                 </div>
               </div>
 
-              <div className="mt-8 border-t border-rule pt-3.5 md:col-span-6 md:col-start-1 md:row-start-2 md:mt-6 lg:col-span-5">
-                <div className="space-y-1">
-                  <p className="text-[13px] leading-[1.4] text-ink-2 md:hidden">
+              <div className="mt-8 border-t border-b border-rule py-6 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-6 lg:border-b-0 lg:py-0 lg:pt-3.5">
+                <div className="lg:hidden">
+                  <p className="text-14 font-medium leading-[1.4] text-ink">
                     Centre Nongrim Hills, Shillong
                   </p>
-                  <p className="hidden text-[13px] leading-[1.4] text-ink-2 md:block">
+                  <p className="mt-1 text-[13px] leading-[1.45] text-ink-2">
+                    Opposite church, near SBI ATM, Nongrimbah, 793014
+                  </p>
+                  {site.mapsUrl ? (
+                    <a
+                      href={site.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-prose mt-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink"
+                    >
+                      <MapPinIcon />
+                      <span>Find our office on Google Maps</span>
+                    </a>
+                  ) : null}
+                </div>
+                <div className="hidden space-y-1 lg:block">
+                  <p className="text-[13px] leading-[1.4] text-ink-2">
                     {pickupLine}
                   </p>
                   {site.mapsUrl ? (
@@ -184,7 +192,7 @@ export default async function HomePage() {
                       href={site.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link-prose inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-ink md:min-h-0 md:py-0.5"
+                      className="link-prose inline-flex items-center gap-1.5 py-0.5 text-[13px] font-medium text-ink"
                     >
                       <MapPinIcon />
                       <span>Find our office on Google Maps</span>
@@ -202,7 +210,7 @@ export default async function HomePage() {
           transparent
           spacing="none"
           aria-labelledby="fleet-heading"
-          className="relative z-10 col-start-1 row-start-2 pt-10 pb-section md:pt-10 lg:pt-12"
+          className="relative z-10 col-start-1 row-start-2 pt-10 pb-section lg:pt-12"
         >
           <Container>
             <FleetIndex cars={cars} />

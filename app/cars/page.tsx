@@ -170,7 +170,7 @@ export default async function CarsPage({
                           src={leadImage?.url ?? null}
                           alt={leadImage?.alt ?? car.name}
                           sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1279px) 41vw, 510px"
-                          preload={index === 0}
+                          loading={index === 0 ? "eager" : "lazy"}
                           fetchPriority={index === 0 ? "high" : undefined}
                         />
                       </div>

@@ -1,14 +1,16 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Label } from "@/components/Label";
 import { Reveal } from "@/components/Reveal";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { copy } from "@/lib/copy";
 import { formatDailyRate } from "@/lib/format";
 import { CAR_CATEGORY_LABELS, type Car } from "@/types/car";
+
+const DESKTOP_PREVIEW_SIZES = "(max-width: 1279px) 32vw, 395px";
 
 export type FleetIndexProps = {
   cars: Car[];
@@ -19,6 +21,67 @@ export function FleetIndex({ cars }: FleetIndexProps) {
     cars[0]?.id ?? null
   );
   const [failedUrls, setFailedUrls] = useState<Record<string, true>>({});
+
+  useEffect(() => {
+    const initialUrl = cars[0]?.images[0]?.url ?? null;
+    const otherUrls = Array.from(
+      new Set(
+        cars
+          .slice(1)
+          .map((car) => car.images[0]?.url ?? null)
+          .filter((url): url is string => Boolean(url && url !== initialUrl))
+      )
+    );
+
+    if (otherUrls.length === 0) return;
+
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    let preloaded = false;
+    let listeningForLoad = false;
+
+    const preloadOtherPreviews = () => {
+      if (preloaded || !desktopQuery.matches) return;
+      preloaded = true;
+
+      for (const url of otherUrls) {
+        const { props } = getImageProps({
+          src: url,
+          alt: "",
+          fill: true,
+          sizes: DESKTOP_PREVIEW_SIZES,
+        });
+        const img = new window.Image();
+        img.decoding = "async";
+        if (props.sizes) {
+          img.sizes = props.sizes;
+        }
+        if (props.srcSet) {
+          img.srcset = props.srcSet;
+        }
+        img.src = props.src;
+      }
+    };
+
+    const scheduleAfterLoad = () => {
+      if (!desktopQuery.matches || preloaded) return;
+      if (document.readyState === "complete") {
+        preloadOtherPreviews();
+      } else if (!listeningForLoad) {
+        listeningForLoad = true;
+        window.addEventListener("load", preloadOtherPreviews, { once: true });
+      }
+    };
+
+    scheduleAfterLoad();
+    desktopQuery.addEventListener("change", scheduleAfterLoad);
+
+    return () => {
+      desktopQuery.removeEventListener("change", scheduleAfterLoad);
+      if (listeningForLoad) {
+        window.removeEventListener("load", preloadOtherPreviews);
+      }
+    };
+  }, [cars]);
 
   const activeCar = cars.find((car) => car.id === activeCarId) ?? cars[0] ?? null;
   const activeImage = activeCar?.images[0] ?? null;
@@ -48,17 +111,16 @@ export function FleetIndex({ cars }: FleetIndexProps) {
           <div aria-hidden="true" className="mt-8 hidden md:block">
             <div className="relative aspect-[3/2] w-full overflow-hidden border border-rule bg-mist">
               {activeImage && !activeImageFailed ? (
-                <Reveal variant="clip" className="relative h-full w-full">
-                  <Image
-                    key={activeImage.url}
-                    src={activeImage.url}
-                    alt=""
-                    fill
-                    sizes="(max-width: 1279px) 32vw, 395px"
-                    className="object-cover object-center"
-                    onError={() => markUrlFailed(activeImage.url)}
-                  />
-                </Reveal>
+                <Image
+                  key={activeImage.url}
+                  src={activeImage.url}
+                  alt=""
+                  fill
+                  sizes={DESKTOP_PREVIEW_SIZES}
+                  loading="lazy"
+                  className="object-cover object-center"
+                  onError={() => markUrlFailed(activeImage.url)}
+                />
               ) : (
                 <div className="flex h-full w-full items-end p-4">
                   <Label tone="muted">{activeCar.name}</Label>
@@ -110,16 +172,15 @@ export function FleetIndex({ cars }: FleetIndexProps) {
                           <div className="w-28 shrink-0 md:hidden">
                             <div className="relative aspect-[3/2] w-full overflow-hidden border border-rule bg-mist">
                               {leadImage && !failedUrls[leadImage.url] ? (
-                                <Reveal variant="clip" className="relative h-full w-full">
-                                  <Image
-                                    src={leadImage.url}
-                                    alt={leadImage.alt}
-                                    fill
-                                    sizes="112px"
-                                    className="object-cover object-center"
-                                    onError={() => markUrlFailed(leadImage.url)}
-                                  />
-                                </Reveal>
+                                <Image
+                                  src={leadImage.url}
+                                  alt={leadImage.alt}
+                                  fill
+                                  sizes="112px"
+                                  loading="lazy"
+                                  className="object-cover object-center"
+                                  onError={() => markUrlFailed(leadImage.url)}
+                                />
                               ) : (
                                 <div className="flex h-full w-full items-end p-2">
                                   <Label tone="muted">

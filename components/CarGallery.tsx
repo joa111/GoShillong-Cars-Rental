@@ -125,7 +125,7 @@ export function CarGallery({ carName, images }: CarGalleryProps) {
             fill
             sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1279px) 57vw, 710px"
             className="object-cover object-center"
-            preload={safeIndex === 0}
+            loading={safeIndex === 0 ? "eager" : "lazy"}
             fetchPriority={safeIndex === 0 ? "high" : undefined}
             onError={() => markFailed(activeImage.id)}
           />

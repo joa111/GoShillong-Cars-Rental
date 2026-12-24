@@ -3,17 +3,15 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Label } from "@/components/Label";
-import { Reveal } from "@/components/Reveal";
 
 export type CarLeadImageProps = {
   carName: string;
   src: string | null;
   alt: string;
   sizes: string;
-  preload?: boolean;
+  loading?: "eager" | "lazy";
   fetchPriority?: "high" | "low" | "auto";
   fallbackBgClass?: string;
-  reveal?: boolean;
 };
 
 /**
@@ -25,10 +23,9 @@ export function CarLeadImage({
   src,
   alt,
   sizes,
-  preload = false,
+  loading = "lazy",
   fetchPriority,
   fallbackBgClass = "bg-mist",
-  reveal = true,
 }: CarLeadImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -42,26 +39,16 @@ export function CarLeadImage({
     );
   }
 
-  const imageEl = (
+  return (
     <Image
       src={src}
       alt={alt || carName}
       fill
       sizes={sizes}
       className="object-cover object-center"
-      preload={preload}
+      loading={loading}
       fetchPriority={fetchPriority}
       onError={() => setHasError(true)}
     />
-  );
-
-  if (!reveal) {
-    return imageEl;
-  }
-
-  return (
-    <Reveal variant="clip" className="relative h-full w-full">
-      {imageEl}
-    </Reveal>
   );
 }

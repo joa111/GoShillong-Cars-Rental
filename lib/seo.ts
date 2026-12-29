@@ -61,7 +61,7 @@ export function buildPageMetadata({
 export function buildCarMetaDescription(car: Car): string {
   const cleanSummary = car.summary.trim().replace(/[.]+$/, "");
   if (car.dailyRate > 0) {
-    return `${cleanSummary}. ₹${car.dailyRate.toLocaleString("en-IN")} per day from ${site.name} in Shillong, Meghalaya — book on WhatsApp.`;
+    return `${cleanSummary}. Self-drive rental at ₹${car.dailyRate.toLocaleString("en-IN")} per day from ${site.name} in Shillong, Meghalaya — book on WhatsApp.`;
   }
   return `${cleanSummary}. Self-drive car rental from ${site.name} in Shillong, Meghalaya — message us on WhatsApp for rates and dates.`;
 }
@@ -93,11 +93,31 @@ export function buildAutoRentalJsonLd() {
     "@id": `${baseUrl}/#business`,
     name: site.name,
     url: `${baseUrl}/`,
+    logo: `${baseUrl}/icon-512.png`,
     image: `${baseUrl}/opengraph-image.png`,
     telephone: site.phone,
     email: site.email,
     openingHours: "Mo-Su 00:00-23:59",
-    areaServed: site.serviceArea,
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    ],
+    areaServed: {
+      "@type": "AdministrativeArea",
+      name: site.serviceArea,
+    },
     address,
     ...(site.latitude != null && site.longitude != null
       ? {
@@ -160,6 +180,7 @@ export function buildCarProductJsonLd(car: Car) {
       },
       seller: {
         "@type": "AutoRental",
+        "@id": `${baseUrl}/#business`,
         name: site.name,
         url: `${baseUrl}/`,
       },

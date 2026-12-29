@@ -167,6 +167,14 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/self-drive-car-rental-meghalaya"
+                    className="link-prose flex min-h-12 items-center text-14 font-medium text-ink"
+                  >
+                    Self-drive in Meghalaya
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>

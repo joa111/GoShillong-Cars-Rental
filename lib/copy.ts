@@ -3,8 +3,8 @@ import { site } from "@/lib/site";
 export const copy = {
     hero: {
         label: "Shillong, Meghalaya — 1,496 m",
-        title: "GoShillong Cars Rental",
-        body: "Car rental service in Shillong, Meghalaya.",
+        title: "Self-drive car rental in Shillong",
+        body: "Pick up in Nongrim Hills, or have the car delivered anywhere in Meghalaya. Open 24 hours.",
         primary: "Message us on WhatsApp",
         secondary: "See the cars",
     },
@@ -50,24 +50,28 @@ export const copy = {
     },
     meta: {
         home: {
-            title: "Car Rental in Shillong | GoShillong Cars Rental",
-            description: "Rent a car in Shillong with GoShillong Cars Rental, open 24 hours. Daily rates, no kilometre limit, delivery anywhere in Meghalaya. Book on WhatsApp.",
+            title: "Self-Drive Car Rental in Shillong | GoShillong Cars Rental",
+            description: "Self-drive car rental in Shillong with daily rates and no kilometre limit. Delivery within Meghalaya, open 24 hours. Book on WhatsApp.",
         },
         cars: {
-            title: "Cars for Rent in Shillong | GoShillong Cars Rental",
-            description: "See the cars available for rent in Shillong from GoShillong Cars Rental. Daily rates, hourly and weekly on request. Message us on WhatsApp.",
+            title: "Self-Drive Cars on Rent in Shillong | GoShillong Cars Rental",
+            description: "Browse self-drive cars on rent in Shillong from GoShillong Cars Rental. Daily rates, hourly and weekly on request. Message us on WhatsApp.",
         },
         how: {
-            title: "How Car Rental Works | GoShillong Cars Rental",
-            description: "Choose a car from GoShillong Cars Rental, send your dates on WhatsApp, collect it or have it delivered anywhere in Meghalaya.",
+            title: "How Self-Drive Car Rental Works | GoShillong Cars Rental",
+            description: "Choose a self-drive car from GoShillong Cars Rental, send your dates on WhatsApp, collect it or have it delivered anywhere in Meghalaya.",
         },
         terms: {
             title: "Rental Terms and FAQ | GoShillong Cars Rental",
             description: "Minimum age, documents, deposit, fuel, cancellation and late return rules for GoShillong Cars Rental.",
         },
         contact: {
-            title: `Contact ${site.name}`,
-            description: `WhatsApp, call or email ${site.name} in Shillong. Open 24 hours, every day.`,
+            title: `Contact Us in Nongrim Hills, Shillong | ${site.name}`,
+            description: `WhatsApp, call or email ${site.name} in Nongrim Hills, Shillong. Open 24 hours, every day.`,
+        },
+        meghalaya: {
+            title: `Self-Drive Car Rental in Meghalaya | ${site.name}`,
+            description: "Self-drive car rental in Meghalaya with delivery and drop-off within the state, no kilometre limit, and 24-hour booking on WhatsApp.",
         },
     },
     whatsapp: {

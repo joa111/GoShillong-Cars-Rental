@@ -12,12 +12,12 @@ export default function CarsLoading() {
             <Label tone="rust" className="block">
               {copy.fleet.label}
             </Label>
-            <h1
+            <p
               id="cars-heading"
               className="font-display text-48 lg:text-72 font-normal leading-[1.04] tracking-[-0.02em] text-ink"
             >
-              {copy.fleet.title}
-            </h1>
+              Self-drive cars on rent in Shillong
+            </p>
             <p className="max-w-[62ch] text-17 text-ink-2">{copy.fleet.intro}</p>
           </div>
           <div className="flex flex-col justify-end gap-1 md:col-span-4 md:items-end md:text-right">

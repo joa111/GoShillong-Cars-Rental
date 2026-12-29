@@ -10,7 +10,8 @@ import { copy } from "@/lib/copy";
 import { formatDailyRate } from "@/lib/format";
 import { CAR_CATEGORY_LABELS, type Car } from "@/types/car";
 
-const DESKTOP_PREVIEW_SIZES = "(max-width: 1279px) 32vw, 395px";
+const DESKTOP_PREVIEW_SIZES =
+  "(max-width: 767px) 112px, (max-width: 1279px) 32vw, 395px";
 
 export type FleetIndexProps = {
   cars: Car[];
@@ -174,7 +175,7 @@ export function FleetIndex({ cars }: FleetIndexProps) {
                               {leadImage && !failedUrls[leadImage.url] ? (
                                 <Image
                                   src={leadImage.url}
-                                  alt={leadImage.alt}
+                                  alt={`${car.name} self-drive rental in Shillong`}
                                   fill
                                   sizes="112px"
                                   loading="lazy"

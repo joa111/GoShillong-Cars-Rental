@@ -272,16 +272,24 @@ export default async function HomePage() {
       {/* 5. BEFORE YOU COME — two-column ruled checklist matrix + terms link */}
       <Section surface="paper" ruled aria-labelledby="before-heading">
         <Container>
-          <div className="border-b border-rule pb-6">
-            <Label tone="rust" className="block">
-              {copy.before.label}
-            </Label>
-            <h2
-              id="before-heading"
-              className="mt-3 font-display text-48 font-normal leading-[1.06] tracking-[-0.02em] text-ink"
+          <div className="flex flex-col gap-4 border-b border-rule pb-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <Label tone="rust" className="block">
+                {copy.before.label}
+              </Label>
+              <h2
+                id="before-heading"
+                className="mt-3 font-display text-48 font-normal leading-[1.06] tracking-[-0.02em] text-ink"
+              >
+                {copy.before.title}
+              </h2>
+            </div>
+            <Link
+              href="/self-drive-car-rental-meghalaya"
+              className="link-slide self-start text-14 font-medium text-ink md:self-auto"
             >
-              {copy.before.title}
-            </h2>
+              Self-drive car rental in Meghalaya
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2">

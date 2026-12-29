@@ -10,6 +10,7 @@ export type CarLeadImageProps = {
   alt: string;
   sizes: string;
   loading?: "eager" | "lazy";
+  preload?: boolean;
   fetchPriority?: "high" | "low" | "auto";
   fallbackBgClass?: string;
 };
@@ -24,6 +25,7 @@ export function CarLeadImage({
   alt,
   sizes,
   loading = "lazy",
+  preload = false,
   fetchPriority,
   fallbackBgClass = "bg-mist",
 }: CarLeadImageProps) {
@@ -46,7 +48,8 @@ export function CarLeadImage({
       fill
       sizes={sizes}
       className="object-cover object-center"
-      loading={loading}
+      preload={preload}
+      loading={preload ? undefined : loading}
       fetchPriority={fetchPriority}
       onError={() => setHasError(true)}
     />

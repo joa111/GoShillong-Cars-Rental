@@ -64,7 +64,7 @@ export default async function CarsPage({
               id="cars-heading"
               className="font-display text-48 lg:text-72 font-normal leading-[1.04] tracking-[-0.02em] text-ink"
             >
-              {copy.fleet.title}
+              Self-drive cars on rent in Shillong
             </h1>
             <p className="max-w-[62ch] text-17 text-ink-2">{copy.fleet.intro}</p>
           </div>
@@ -168,9 +168,9 @@ export default async function CarsPage({
                         <CarLeadImage
                           carName={car.name}
                           src={leadImage?.url ?? null}
-                          alt={leadImage?.alt ?? car.name}
+                          alt={`${car.name} self-drive rental in Shillong`}
                           sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1279px) 41vw, 510px"
-                          loading={index === 0 ? "eager" : "lazy"}
+                          preload={index === 0}
                           fetchPriority={index === 0 ? "high" : undefined}
                         />
                       </div>

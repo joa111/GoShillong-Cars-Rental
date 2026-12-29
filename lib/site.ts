@@ -6,7 +6,7 @@ const resolvedSiteUrl =
     ? rawSiteUrl
     : vercelProdHost
       ? `https://${vercelProdHost}`
-      : null;
+      : "https://goshillongcarrental.com";
 
 // Anything set to null must be hidden in the UI, never rendered as a dead link.
 export const site = {

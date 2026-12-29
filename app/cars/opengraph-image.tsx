@@ -9,7 +9,7 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function OpenGraphImage() {
   return renderOgImage({
     eyebrow: copy.fleet.label,
-    title: copy.fleet.title,
+    title: "Self-drive cars on rent in Shillong",
     subtitle: copy.meta.cars.description,
     footerRight: site.name,
   });

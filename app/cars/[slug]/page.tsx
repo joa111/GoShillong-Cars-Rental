@@ -46,11 +46,10 @@ export async function generateMetadata({
   if (!car) {
     return {
       title: copy.meta.cars.title,
-      robots: { index: false, follow: false },
     };
   }
 
-  const title = `${car.name} Rental in Shillong | ${site.name}`;
+  const title = `${car.name} Self-Drive Rental in Shillong | ${site.name}`;
 
   return buildPageMetadata({
     title,
@@ -123,7 +122,7 @@ export default async function CarDetailPage({
                 </div>
 
                 <h1 className="font-display text-48 font-normal leading-[1.06] tracking-[-0.02em] text-ink">
-                  {car.name}
+                  {car.name} on rent in Shillong
                 </h1>
 
                 <p className="max-w-[62ch] text-17 text-ink-2">{car.summary}</p>
@@ -220,7 +219,7 @@ export default async function CarDetailPage({
                           <CarLeadImage
                             carName={other.name}
                             src={otherImage?.url ?? null}
-                            alt={otherImage?.alt ?? other.name}
+                            alt={`${other.name} self-drive rental in Shillong`}
                             sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1279px) 33vw, 400px"
                           />
                         </div>

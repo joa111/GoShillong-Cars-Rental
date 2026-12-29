@@ -121,11 +121,17 @@ export function CarGallery({ carName, images }: CarGalleryProps) {
           <Image
             key={activeImage.id}
             src={activeImage.url}
-            alt={activeImage.alt || `${carName} photo ${safeIndex + 1}`}
+            alt={
+              safeIndex === 0
+                ? `${carName} self-drive rental in Shillong`
+                : activeImage.alt ||
+                  `${carName} self-drive rental in Shillong — photo ${safeIndex + 1}`
+            }
             fill
             sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1279px) 57vw, 710px"
             className="object-cover object-center"
-            loading={safeIndex === 0 ? "eager" : "lazy"}
+            preload={safeIndex === 0}
+            loading={safeIndex === 0 ? undefined : "lazy"}
             fetchPriority={safeIndex === 0 ? "high" : undefined}
             onError={() => markFailed(activeImage.id)}
           />

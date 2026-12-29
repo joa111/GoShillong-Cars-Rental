@@ -5,7 +5,7 @@ import { OG_CONTENT_TYPE, OG_IMAGE_SIZE, renderOgImage } from "@/lib/og";
 import { site } from "@/lib/site";
 import { CAR_CATEGORY_LABELS } from "@/types/car";
 
-export const alt = "Car rental in Shillong | GoShillong Cars Rental";
+export const alt = "Self-drive car rental in Shillong | GoShillong Cars Rental";
 export const size = OG_IMAGE_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

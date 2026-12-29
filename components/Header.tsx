@@ -197,7 +197,6 @@ export function Header() {
         <Container className="flex h-16 md:h-20 items-center justify-between gap-2 md:gap-6">
           <Link
             href="/"
-            aria-label="GoShillong Cars Rental"
             className="inline-flex min-h-12 shrink-0 items-center transition-opacity duration-200 ease-sheet hover:opacity-85 active:opacity-75"
           >
             <BrandLogo variant="header" />
@@ -266,7 +265,6 @@ export function Header() {
           <Container className="flex h-16 md:h-20 items-center justify-between gap-2">
             <Link
               href="/"
-              aria-label="GoShillong Cars Rental"
               onClick={() => closeMenu(false)}
               className="inline-flex min-h-12 shrink-0 items-center"
             >

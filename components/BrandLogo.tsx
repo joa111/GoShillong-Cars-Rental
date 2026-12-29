@@ -21,7 +21,7 @@ export function BrandLogo({
       >
         <span className="font-display text-[23px] font-normal leading-[1.05] tracking-[-0.02em] md:text-[28px]">
           GoShillong
-        </span>
+        </span>{" "}
         <span className="mt-[2px] font-sans text-[10px] font-medium uppercase leading-none tracking-[0.21em] md:text-[10.5px]">
           Cars Rental
         </span>

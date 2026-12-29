@@ -134,20 +134,20 @@ export function Footer() {
                   <dd className="text-14 text-ink">{site.address}</dd>
                 </div>
               ) : null}
-
-              {site.mapsUrl ? (
-                <div className="flex min-h-12 items-center py-2">
-                  <a
-                    href={site.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-prose inline-flex min-h-12 items-center text-14 font-medium text-ink"
-                  >
-                    {copy.closing.directions}
-                  </a>
-                </div>
-              ) : null}
             </dl>
+
+            {site.mapsUrl ? (
+              <div className="flex min-h-12 items-center border-b border-rule py-2">
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-prose inline-flex min-h-12 items-center text-14 font-medium text-ink"
+                >
+                  {copy.closing.directions}
+                </a>
+              </div>
+            ) : null}
           </div>
 
           {/* Navigation links */}
